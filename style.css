@@ -1,0 +1,408 @@
+
+/* 1. 공통 디자인 변수 */
+:root {
+    --primary: #4F46E5;
+    --primary-hover: #4338CA;
+    --primary-light: #EEF2FF;
+    --background: #F4F6FA;
+    --white: #FFFFFF;
+    --text: #182236;
+    --text-light: #64748B;
+    --border: #E2E8F0;
+    --radius: 16px;
+}
+
+/* 2. 기본 스타일 초기화 */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Pretendard", "Malgun Gothic", sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+/* 3. 헤더 */
+.header {
+    background-color: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 22px 32px;
+}
+
+.header-inner {
+    max-width: 1440px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    width: 48px;
+    height: 48px;
+    background-color: var(--primary);
+    color: var(--white);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.header h1 {
+    font-size: 24px;
+    letter-spacing: -0.8px;
+}
+
+.header p {
+    font-size: 13px;
+    color: var(--text-light);
+}
+
+/* 4. 메인 영역 */
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 48px 32px;
+}
+
+.intro {
+    margin-bottom: 36px;
+}
+
+.category {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 2px;
+}
+
+.intro h2 {
+    font-size: 32px;
+    letter-spacing: -1.5px;
+    margin: 8px 0;
+}
+
+.intro p {
+    color: var(--text-light);
+    font-size: 15px;
+}
+
+/* 5. 카드 그리드 */
+.tool-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+/* 6. 개별 카드 */
+.card {
+    min-width: 0;
+    background-color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+    transition: transform 0.25s ease,
+                box-shadow 0.25s ease,
+                border-color 0.25s ease;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: #C7D2FE;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.08);
+}
+
+.tool-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-light);
+    color: var(--primary);
+    font-size: 22px;
+    font-weight: 700;
+    border-radius: 12px;
+}
+
+.card h3 {
+    font-size: 19px;
+    letter-spacing: -0.7px;
+}
+
+.description {
+    font-size: 13px;
+    color: var(--text-light);
+    min-height: 44px;
+}
+
+/* 7. 입력창 */
+label,
+legend {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="date"],
+input[type="number"],
+textarea,
+select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--white);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s ease,
+                box-shadow 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #94A3B8;
+}
+
+textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+}
+
+/* 8. 버튼 */
+button {
+    width: 100%;
+    padding: 12px 10px;
+    background-color: var(--primary);
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease,
+                transform 0.15s ease;
+}
+
+button:hover {
+    background-color: var(--primary-hover);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 3px solid #A5B4FC;
+    outline-offset: 3px;
+}
+
+button.secondary {
+    background-color: var(--primary-light);
+    color: var(--primary);
+}
+
+button.secondary:hover {
+    background-color: #E0E7FF;
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+}
+
+.button-group button {
+    flex: 1;
+    min-width: 0;
+    font-size: 13px;
+}
+
+/* 9. 결과 출력 영역 */
+.result {
+    min-height: 60px;
+    padding: 16px;
+    background-color: var(--background);
+    border-radius: 10px;
+    font-size: 13px;
+    color: var(--text-light);
+    margin-top: auto;
+    overflow-wrap: anywhere;
+}
+
+.result strong {
+    color: var(--primary);
+}
+
+.center {
+    text-align: center;
+}
+
+.result-label {
+    display: block;
+    margin-bottom: 4px;
+}
+
+.large-number {
+    display: block;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* 10. 라디오 버튼 */
+fieldset {
+    border: none;
+    min-width: 0;
+}
+
+.radio-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.radio-group label {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--primary);
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+}
+
+/* 11. 스톱워치 */
+.stopwatch-display {
+    background-color: var(--background);
+    border-radius: 12px;
+    padding: 32px 8px;
+    font-size: clamp(26px, 2.5vw, 38px);
+    font-weight: 700;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 1px;
+}
+
+/* 12. 체크리스트 */
+.checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.check-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background-color: var(--background);
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 400;
+}
+
+.check-item input:checked + span {
+    color: var(--text-light);
+    text-decoration: line-through;
+}
+
+/* 13. 하단 푸터 */
+.footer {
+    text-align: center;
+    padding: 28px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* 14. 반응형 디자인 */
+
+/* 태블릿 */
+@media screen and (max-width: 1200px) {
+    .tool-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* 모바일 */
+@media screen and (max-width: 600px) {
+    .header {
+        padding: 18px 20px;
+    }
+
+    .header h1 {
+        font-size: 20px;
+    }
+
+    .container {
+        padding: 28px 20px;
+    }
+
+    .intro h2 {
+        font-size: 24px;
+    }
+
+    .intro p {
+        font-size: 13px;
+    }
+
+    .tool-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .description {
+        min-height: auto;
+    }
+
+    .stopwatch-display {
+        font-size: 36px;
+    }
+}
+
+/* 모션 감소 접근성 설정 */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}

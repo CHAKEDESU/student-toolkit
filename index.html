@@ -1,0 +1,280 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Toolkit</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <!-- 상단 헤더 -->
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">ST</div>
+            <div>
+                <h1>Student Toolkit</h1>
+                <p>대학생을 위한 스마트한 일상 도구</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="container">
+
+        <section class="intro">
+            <span class="category">STUDENT UTILITIES</span>
+            <h2>대학생활을 조금 더 편리하게</h2>
+            <p>과제, 발표, 시험 준비에 필요한 8가지 도구를 만나보세요.</p>
+        </section>
+
+        <div class="tool-grid">
+
+            <!-- 1. 글자 수 계산기 -->
+            <section class="card">
+                <div class="tool-icon">Aa</div>
+                <h3>글자 수 계산기</h3>
+                <p class="description">
+                    과제와 자기소개서의 글자 수를 확인하세요.
+                </p>
+
+                <label for="charInput">텍스트 입력</label>
+                <textarea id="charInput"
+                    placeholder="텍스트를 입력하세요."></textarea>
+
+                <button type="button" id="charBtn">
+                    글자 수 계산
+                </button>
+
+                <div class="result" id="charResult" aria-live="polite">
+                    <p>공백 포함: <strong id="charWithSpace">0</strong>자</p>
+                    <p>공백 제외: <strong id="charWithoutSpace">0</strong>자</p>
+                </div>
+            </section>
+
+            <!-- 2. D-day 계산기 -->
+            <section class="card">
+                <div class="tool-icon">D</div>
+                <h3>D-day 계산기</h3>
+                <p class="description">
+                    시험이나 과제 제출일까지 남은 날짜를 확인하세요.
+                </p>
+
+                <label for="ddayInput">목표 날짜</label>
+                <input type="date" id="ddayInput">
+
+                <button type="button" id="ddayBtn">
+                    D-day 계산
+                </button>
+
+                <div class="result center" id="ddayResult" aria-live="polite">
+                    <span class="result-label">남은 날짜</span>
+                    <strong class="large-number">D-?</strong>
+                </div>
+            </section>
+
+            <!-- 3. 랜덤 순서 정하기 -->
+            <section class="card">
+                <div class="tool-icon">↝</div>
+                <h3>랜덤 순서 정하기</h3>
+                <p class="description">
+                    발표 순서와 활동 순서를 무작위로 정해보세요.
+                </p>
+
+                <label for="randomInput">참여자 이름</label>
+                <textarea id="randomInput"
+                    placeholder="이름을 한 줄씩 입력하세요."></textarea>
+
+                <button type="button" id="randomBtn">
+                    순서 섞기
+                </button>
+
+                <div class="result" id="randomResult" aria-live="polite">
+                    순서 결과가 표시됩니다.
+                </div>
+            </section>
+
+            <!-- 4. 팀 구성하기 -->
+            <section class="card">
+                <div class="tool-icon">T</div>
+                <h3>팀 구성하기</h3>
+                <p class="description">
+                    조별 과제에 필요한 팀을 구성해보세요.
+                </p>
+
+                <label for="teamInput">참여자 이름</label>
+                <textarea id="teamInput"
+                    placeholder="이름을 한 줄씩 입력하세요."></textarea>
+
+                <label for="teamCount">팀 개수</label>
+                <select id="teamCount">
+                    <option value="2">2개 팀</option>
+                    <option value="3">3개 팀</option>
+                    <option value="4">4개 팀</option>
+                    <option value="5">5개 팀</option>
+                    <option value="6">6개 팀</option>
+                </select>
+
+                <button type="button" id="teamBtn">
+                    팀 구성
+                </button>
+
+                <div class="result" id="teamResult" aria-live="polite">
+                    팀 구성 결과가 표시됩니다.
+                </div>
+            </section>
+
+            <!-- 5. 발표 시간 계산기 -->
+            <section class="card">
+                <div class="tool-icon">P</div>
+                <h3>발표 시간 계산기</h3>
+                <p class="description">
+                    발표 대본의 예상 소요 시간을 확인하세요.
+                </p>
+
+                <label for="speechInput">발표 대본</label>
+                <textarea id="speechInput"
+                    placeholder="발표 대본을 입력하세요."></textarea>
+
+                <fieldset>
+                    <legend>발표 속도</legend>
+
+                    <div class="radio-group">
+                        <label for="speedSlow">
+                            <input type="radio" id="speedSlow"
+                                name="speechSpeed" value="slow">
+                            느리게
+                        </label>
+
+                        <label for="speedNormal">
+                            <input type="radio" id="speedNormal"
+                                name="speechSpeed" value="normal" checked>
+                            보통
+                        </label>
+
+                        <label for="speedFast">
+                            <input type="radio" id="speedFast"
+                                name="speechSpeed" value="fast">
+                            빠르게
+                        </label>
+                    </div>
+                </fieldset>
+
+                <button type="button" id="speechBtn">
+                    시간 계산
+                </button>
+
+                <div class="result" id="speechResult" aria-live="polite">
+                    예상 발표 시간: <strong>0분 0초</strong>
+                </div>
+            </section>
+
+            <!-- 6. 스톱워치 -->
+            <section class="card">
+                <div class="tool-icon">◷</div>
+                <h3>스톱워치</h3>
+                <p class="description">
+                    공부 시간과 발표 연습 시간을 측정하세요.
+                </p>
+
+                <div class="stopwatch-display" id="stopwatchResult">
+                    00:00:00
+                </div>
+
+                <div class="button-group">
+                    <button type="button" id="startBtn">
+                        시작
+                    </button>
+
+                    <button type="button" id="stopBtn" class="secondary">
+                        정지
+                    </button>
+
+                    <button type="button" id="resetBtn" class="secondary">
+                        초기화
+                    </button>
+                </div>
+
+                <div class="result" id="stopwatchStatus" aria-live="polite">
+                    측정 대기 중
+                </div>
+            </section>
+
+            <!-- 7. BMI 계산기 -->
+            <section class="card">
+                <div class="tool-icon">B</div>
+                <h3>BMI 계산기</h3>
+                <p class="description">
+                    키와 몸무게를 입력하여 체질량지수를 확인하세요.
+                </p>
+
+                <label for="heightInput">키 (cm)</label>
+                <input type="number" id="heightInput"
+                    placeholder="예: 170" min="1" step="0.1">
+
+                <label for="weightInput">몸무게 (kg)</label>
+                <input type="number" id="weightInput"
+                    placeholder="예: 65" min="1" step="0.1">
+
+                <button type="button" id="bmiBtn">
+                    BMI 계산
+                </button>
+
+                <div class="result center" id="bmiResult" aria-live="polite">
+                    <span class="result-label">BMI 결과</span>
+                    <strong class="large-number">--</strong>
+                </div>
+            </section>
+
+            <!-- 8. 준비물 체크리스트 -->
+            <section class="card">
+                <div class="tool-icon">✓</div>
+                <h3>준비물 체크리스트</h3>
+                <p class="description">
+                    수업과 학교생활에 필요한 준비물을 관리하세요.
+                </p>
+
+                <div class="checklist" id="checklistItems">
+                    <label class="check-item" for="checkLaptop">
+                        <input type="checkbox" id="checkLaptop">
+                        <span>노트북</span>
+                    </label>
+
+                    <label class="check-item" for="checkBook">
+                        <input type="checkbox" id="checkBook">
+                        <span>전공 교재</span>
+                    </label>
+
+                    <label class="check-item" for="checkPen">
+                        <input type="checkbox" id="checkPen">
+                        <span>필기구</span>
+                    </label>
+                </div>
+
+                <label for="checklistInput">새로운 준비물</label>
+                <input type="text" id="checklistInput"
+                    placeholder="준비물을 입력하세요.">
+
+                <button type="button" id="checklistBtn">
+                    준비물 추가
+                </button>
+
+                <div class="result" id="checklistResult" aria-live="polite">
+                    완료: <strong>0 / 3</strong>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- 하단 푸터 -->
+    <footer class="footer">
+        <p>© 2026 Student Toolkit</p>
+        <p>대학생의 편리한 일상을 위한 웹 서비스</p>
+    </footer>
+
+</body>
+</html>
